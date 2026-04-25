@@ -26,4 +26,18 @@ public interface McpClientBuildTimeConfig {
     @WithDefault("false")
     boolean metricsEnabled();
 
+    /**
+     * Whether to log MCP requests.
+     */
+    @WithName("log-requests")
+    @WithDefault("false")
+    boolean logRequests();
+
+    /**
+     * Whether to log MCP responses.
+     */
+    @WithName("log-responses")
+    @WithDefault("false")
+    boolean logResponses();
+
 }
