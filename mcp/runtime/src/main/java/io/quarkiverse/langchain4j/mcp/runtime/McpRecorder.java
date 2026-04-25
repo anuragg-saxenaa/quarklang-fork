@@ -63,6 +63,8 @@ public class McpRecorder {
             ShutdownContext shutdown,
             Supplier<Vertx> vertx,
             boolean addMetrics,
+            boolean logRequests,
+            boolean logResponses,
             boolean hasResourceUpdatedObserver,
             RuntimeValue<Boolean> openTelemetryEnabled) {
         return new Function<>() {
@@ -152,6 +154,8 @@ public class McpRecorder {
                     builder.onResourceUpdated(new McpResourceUpdatedHandler());
                 }
                 addObservability(builder, key, addMetrics,
+                        logRequests || logResponses,
+                        logRequests, logResponses,
                         openTelemetryEnabled != null &&
                                 openTelemetryEnabled.getValue() &&
                                 mcpRuntimeConfiguration.getValue().tracingEnabled());
@@ -176,10 +180,14 @@ public class McpRecorder {
         };
     }
 
-    private void addObservability(DefaultMcpClient.Builder builder, String key, boolean addMetrics, boolean addTracing) {
+    private void addObservability(DefaultMcpClient.Builder builder, String key, boolean addMetrics,
+            boolean addLogging, boolean logRequests, boolean logResponses, boolean addTracing) {
         List<McpClientListener> listeners = new ArrayList<>();
         if (addMetrics) {
             listeners.add(createMetricsListener(key));
+        }
+        if (addLogging) {
+            listeners.add(new LoggingMcpClientListener(logRequests, logResponses));
         }
         if (addTracing) {
             listeners.add(createTracingListener());

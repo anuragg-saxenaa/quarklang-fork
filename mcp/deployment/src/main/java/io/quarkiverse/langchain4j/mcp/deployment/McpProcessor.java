@@ -207,6 +207,8 @@ public class McpProcessor {
                                 recorder.mcpClientSupplier(client, transportType, shutdown, vertxBuildItem.getVertx(),
                                         micrometerPresent && configuredClients.containsKey(client)
                                                 && configuredClients.get(client).metricsEnabled(),
+                                        configuredClients.containsKey(client) && configuredClients.get(client).logRequests(),
+                                        configuredClients.containsKey(client) && configuredClients.get(client).logResponses(),
                                         hasResourceUpdatedObserver,
                                         openTelemetrySdkBuildItem.isPresent()
                                                 ? openTelemetrySdkBuildItem.get().isRuntimeEnabled()
