@@ -515,9 +515,12 @@ public class AiServicesProcessor {
                 throw new IllegalArgumentException("Tool usage requires chat memory. Offending AiService is '"
                         + declarativeAiServiceClassInfo.name() + "'");
             }
-            Integer maxSequentialToolInvocations = instance.value("maxSequentialToolInvocations") != null
-                    ? instance.value("maxSequentialToolInvocations").asInt()
-                    : 0;
+            // Check new attribute name first, then fall back to deprecated name
+            Integer maxSequentialToolInvocations = instance.value("maxSequentialToolsInvocations") != null
+                    ? instance.value("maxSequentialToolsInvocations").asInt()
+                    : (instance.value("maxSequentialToolInvocations") != null
+                            ? instance.value("maxSequentialToolInvocations").asInt()
+                            : 0);
 
             Integer maxToolCallsPerResponse = instance.value("maxToolCallsPerResponse") != null
                     ? instance.value("maxToolCallsPerResponse").asInt()
