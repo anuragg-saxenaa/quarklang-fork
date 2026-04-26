@@ -71,7 +71,7 @@ public class QuarkusAiServicesFactory implements AiServicesFactory {
         }
 
         public AiServices<T> maxSequentialToolInvocations(Integer maxSequentialToolInvocations) {
-            quarkusAiServiceContext().maxSequentialToolExecutions = maxSequentialToolInvocations;
+            quarkusAiServiceContext().maxSequentialToolsInvocations = maxSequentialToolInvocations;
             return this;
         }
 

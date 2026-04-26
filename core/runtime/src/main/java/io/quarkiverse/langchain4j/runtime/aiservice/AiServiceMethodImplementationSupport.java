@@ -416,9 +416,9 @@ public class AiServiceMethodImplementationSupport {
 
         verifyModerationIfNeeded(moderationFuture);
 
-        int maxSequentialToolExecutions = context.maxSequentialToolExecutions != null
-                && context.maxSequentialToolExecutions > 0
-                        ? context.maxSequentialToolExecutions
+        int maxSequentialToolExecutions = context.maxSequentialToolsInvocations != null
+                && context.maxSequentialToolsInvocations > 0
+                        ? context.maxSequentialToolsInvocations
                         : getMaxSequentialToolExecutions();
         int executionsLeft = maxSequentialToolExecutions;
         List<ChatResponse> intermediateResponses = new ArrayList<>();
@@ -1222,8 +1222,11 @@ public class AiServiceMethodImplementationSupport {
     }
 
     private static int getMaxSequentialToolExecutions() {
+        // Check new property name first, then fall back to deprecated name
         return ConfigProvider.getConfig()
-                .getOptionalValue("quarkus.langchain4j.ai-service.max-tool-executions", Integer.class)
+                .getOptionalValue("quarkus.langchain4j.ai-service.max-sequential-tools-invocations", Integer.class)
+                .or(() -> ConfigProvider.getConfig().getOptionalValue("quarkus.langchain4j.ai-service.max-tool-executions",
+                        Integer.class))
                 .orElse(DEFAULT_MAX_SEQUENTIAL_TOOL_EXECUTIONS);
     }
 

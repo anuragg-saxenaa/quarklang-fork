@@ -24,7 +24,7 @@ public class QuarkusAiServiceContext extends AiServiceContext {
 
     public ChatMemorySeeder chatMemorySeeder;
     public ImageModel imageModel;
-    public Integer maxSequentialToolExecutions;
+    public Integer maxSequentialToolsInvocations;
     public Integer maxToolCallsPerResponse;
     public boolean allowContinuousForcedToolCalling;
     public DefaultMemoryIdProvider defaultMemoryIdProvider;

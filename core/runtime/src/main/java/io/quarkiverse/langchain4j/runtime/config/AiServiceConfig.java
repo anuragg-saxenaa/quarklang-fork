@@ -18,7 +18,18 @@ public interface AiServiceConfig {
     /**
      * Maximum number of sequential tool executions while handling a single chat request.
      * If this number is exceeded, the chat request will fail.
+     *
+     * @deprecated Use {@link #maxSequentialToolsInvocations()} instead. This property is retained for backward
+     *             compatibility but will be removed in a future release.
      */
+    @Deprecated
     @WithDefault("10")
     int maxToolExecutions();
+
+    /**
+     * Maximum number of sequential tool executions while handling a single chat request.
+     * If this number is exceeded, the chat request will fail.
+     */
+    @WithDefault("10")
+    int maxSequentialToolsInvocations();
 }
