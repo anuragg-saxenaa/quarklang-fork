@@ -16,6 +16,7 @@ import jakarta.enterprise.util.TypeLiteral;
 
 import dev.langchain4j.model.bedrock.BedrockChatModel;
 import dev.langchain4j.model.bedrock.BedrockChatRequestParameters;
+import dev.langchain4j.model.chat.Capability;
 import dev.langchain4j.model.bedrock.BedrockCohereEmbeddingModel;
 import dev.langchain4j.model.bedrock.BedrockGuardrailConfiguration;
 import dev.langchain4j.model.bedrock.BedrockStreamingChatModel;
@@ -118,7 +119,8 @@ public class BedrockRecorder {
             var builder = BedrockChatModel.builder()
                     .modelId(modelConfig.modelId().orElse("us.amazon.nova-lite-v1:0"))
                     .client(clientBuilder.build())
-                    .defaultRequestParameters(paramBuilder.build());
+                    .defaultRequestParameters(paramBuilder.build())
+                    .supportedCapabilities(Capability.RESPONSE_FORMAT_JSON_SCHEMA);
 
             return new Function<>() {
                 @Override
@@ -207,7 +209,8 @@ public class BedrockRecorder {
             var builder = BedrockStreamingChatModel.builder()
                     .modelId(modelConfig.modelId().orElse("anthropic.claude-v2"))
                     .client(clientBuilder.build())
-                    .defaultRequestParameters(paramsBuilder.build());
+                    .defaultRequestParameters(paramsBuilder.build())
+                    .supportedCapabilities(Capability.RESPONSE_FORMAT_JSON_SCHEMA);
 
             return new Function<>() {
                 @Override
